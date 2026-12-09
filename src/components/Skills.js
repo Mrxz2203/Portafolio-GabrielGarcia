@@ -86,7 +86,7 @@ function Skills() {
   description: "Automatización de procesos.",
   skills: [
     { name: "n8n", icon: <img src="/n8n.webp" alt="n8n" className="skill-pill-icon" /> },
- { name: "Power Automate", icon: <img src="/power.webp" alt="n8n" className="skill-pill-icon" /> },
+ { name: "Power Automate", icon: <img src="/Power.webp" alt="n8n" className="skill-pill-icon" /> },
   ],
 },
     {

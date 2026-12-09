@@ -34,8 +34,7 @@ function About() {
             </p>
             <p>
               Asimismo, cuento como experiencia de liderar proyectos de sistemas webs y 
-              o de gestion de proyectos en equipos. Busco un entorno dinámico donde seguir
-              creciendo profesionalmente.
+              gestion de proyectos en equipos.
             </p>
           </div>
         </div>
