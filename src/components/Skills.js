@@ -81,6 +81,15 @@ function Skills() {
       ],
     },
     {
+  name: "Automatización y Datos",
+  icon: <img src="/tools.png" alt="automatización" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+  description: "Automatización de procesos.",
+  skills: [
+    { name: "n8n", icon: <img src="/n8n.webp" alt="n8n" className="skill-pill-icon" /> },
+ { name: "Power Automate", icon: <img src="/power.webp" alt="n8n" className="skill-pill-icon" /> },
+  ],
+},
+    {
       name: "Testing y Soporte",
       icon: <img src="/developer.png" alt="testing" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Pruebas automatizadas y asistencia técnica remota.",

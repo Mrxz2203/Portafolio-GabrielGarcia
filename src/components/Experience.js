@@ -89,7 +89,7 @@ function Experience() {
         {/* Encabezado */}
         <div className="experience-header">
           <h2 className="experience-title">
-            Mi <span className="highlight">Experiencia</span>
+             <span className="highlight">Experiencia</span>
           </h2>
           <p className="experience-subtitle">Prácticas Pre-Profesionales</p>
         </div>

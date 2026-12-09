@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Projects.css';
 import useInView from '../hooks/useInView';
 
@@ -47,18 +47,33 @@ const projects = [
   }
 ];
 
-// Componente fuera de Projects
-function ProjectCard({ project, index }) {
-  const [ref, inView] = useInView();
 
+
+const getVisibleCount = () => {
+  if (window.innerWidth <= 768) return 1;
+  if (window.innerWidth <= 1024) return 2;
+  return 3;
+};
+
+function useVisibleCount() {
+  const [count, setCount] = useState(getVisibleCount);
+  useEffect(() => {
+    const onResize = () => setCount(getVisibleCount());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return count;
+}
+
+function ProjectCard({ project, tabIndex }) {
   return (
     <a
-      ref={ref}
       href={project.link}
-      className={`project-card reveal-on-scroll ${inView ? 'in-view' : ''}`}
-      style={{ transitionDelay: `${index * 0.1}s` }}
+      className="project-card"
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={tabIndex}
+      draggable={false}
     >
       <div className="project-image-wrapper">
         <img
@@ -66,6 +81,7 @@ function ProjectCard({ project, index }) {
           alt={project.title}
           className="project-image"
           loading="lazy"
+          draggable={false}
         />
         <div className="project-overlay">
           <span className="view-project">Ver proyecto →</span>
@@ -78,47 +94,115 @@ function ProjectCard({ project, index }) {
 }
 
 function Projects() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState('next');
-  const visibleCount = 3;
+  const visibleCount = useVisibleCount();
+  const maxIndex = projects.length - visibleCount;
 
-  const handleNext = () => {
-    setDirection('next');
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [ref, inView] = useInView();
+
+  const startX = useRef(null);
+  const dragged = useRef(false);
+
+  // Si cambia el tamaño de pantalla, el índice nunca se pasa del límite
+  const current = Math.min(index, maxIndex);
+
+  const next = () => setIndex(current >= maxIndex ? 0 : current + 1);
+  const prev = () => setIndex(current <= 0 ? maxIndex : current - 1);
+
+  // Avance automático
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (paused || reduce) return;
+    const id = setTimeout(() => {
+      setIndex(current >= maxIndex ? 0 : current + 1);
+    }, 4000);
+    return () => clearTimeout(id);
+  }, [current, maxIndex, paused]);
+
+  // Arrastre (touch y mouse)
+  const handlePointerDown = (e) => {
+    startX.current = e.clientX;
+    dragged.current = false;
   };
 
-  const handlePrev = () => {
-    setDirection('prev');
-    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  const handlePointerUp = (e) => {
+    if (startX.current === null) return;
+    const dx = e.clientX - startX.current;
+    if (Math.abs(dx) > 50) {
+      dragged.current = true;
+      dx < 0 ? next() : prev();
+    }
+    startX.current = null;
   };
 
-  const visibleProjects = Array.from(
-    { length: Math.min(visibleCount, projects.length) }, 
-    (_, i) => projects[(currentIndex + i) % projects.length]
-  );
+  // Evita abrir el enlace al terminar un arrastre
+  const handleClickCapture = (e) => {
+    if (dragged.current) {
+      e.preventDefault();
+      dragged.current = false;
+    }
+  };
 
   return (
     <section className="projects-section" id="proyectos">
       <div className="projects-container">
-
         <h2 className="projects-title">
           Mis <span className="highlight">Proyectos</span>
         </h2>
 
-        <div className="carousel-wrapper">
-          <button className="carousel-arrow arrow-left" onClick={handlePrev} aria-label="Proyecto anterior">
+        <div
+          ref={ref}
+          className={`carousel-wrapper reveal-on-scroll ${inView ? 'in-view' : ''}`}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <button className="carousel-arrow" onClick={prev} aria-label="Proyecto anterior">
             ‹
           </button>
 
-          <div className={`projects-grid slide-${direction}`} key={currentIndex} aria-live="polite">
-            {visibleProjects.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
-            ))}
+          <div
+            className="carousel-viewport"
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => (startX.current = null)}
+            onClickCapture={handleClickCapture}
+          >
+            <div
+              className="carousel-track"
+              style={{ transform: `translateX(-${current * (100 / visibleCount)}%)` }}
+              aria-live="polite"
+            >
+              {projects.map((project, i) => {
+                const visible = i >= current && i < current + visibleCount;
+                return (
+                  <div
+                    key={project.id}
+                    className={`carousel-slide ${visible ? 'is-visible' : ''}`}
+                    style={{ flex: `0 0 ${100 / visibleCount}%` }}
+                    aria-hidden={!visible}
+                  >
+                    <ProjectCard project={project} tabIndex={visible ? 0 : -1} />
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <button className="carousel-arrow arrow-right" onClick={handleNext} aria-label="Siguiente proyecto">
+          <button className="carousel-arrow" onClick={next} aria-label="Siguiente proyecto">
             ›
           </button>
+        </div>
+
+        <div className="carousel-dots">
+          {Array.from({ length: maxIndex + 1 }, (_, i) => (
+            <button
+              key={i}
+              className={`carousel-dot ${i === current ? 'active' : ''}`}
+              onClick={() => setIndex(i)}
+              aria-label={`Ir al grupo ${i + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -83,8 +83,9 @@ function Footer() {
         </div>
 
         <p className="footer-contact-description">
-          Siempre estaré dispuesto  a dar lo mejor de mi persona por contribuir al crecimiento de la organización.
-        </p>
+  Me interesa aportar mi perfil técnico y mi compromiso a equipos que buscan crecer.
+  Si tienes una oportunidad o un proyecto en mente, conversemos.
+</p>  
 
         {/* Tarjetas de contacto */}
         <div className="footer-cards-wrapper">
