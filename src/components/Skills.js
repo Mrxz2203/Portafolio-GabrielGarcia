@@ -62,7 +62,7 @@ function Skills() {
     },
     {
       name: "Base de Datos",
-      icon: <img src="/Datos.png" alt="pgadmin" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/bsd.png" alt="pgadmin" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Diseño, consultas y administración de datos relacionales.",
       skills: [
         { name: "SQL Server", icon: <img src="/server.png" alt="sql-server" className="skill-pill-icon" /> },
@@ -83,7 +83,7 @@ function Skills() {
     },
     {
   name: "Automatización",
-  icon: <img src="/tools.png" alt="automatización" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+  icon: <img src="/Auto.jpg" alt="automatización" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
   description: "Automatización de procesos.",
   skills: [
     { name: "n8n", icon: <img src="/n8n.webp" alt="n8n" className="skill-pill-icon" /> },
@@ -93,7 +93,7 @@ function Skills() {
 },
     {
       name: "Testing y Soporte",
-      icon: <img src="/developer.png" alt="testing" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/Test.jpg" alt="testing" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Pruebas automatizadas y asistencia técnica remota.",
       skills: [
         { name: "Selenium", icon: <img src="/selenium.png" alt="selenium" className="skill-pill-icon" /> },
@@ -142,7 +142,7 @@ function Skills() {
     },
     {
       name: "Plataformas de Diseño y Multimedia",
-      icon: <img src="/tools.png" alt="tools" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/Diseño.png" alt="tools" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Programas de  diseño y edición multimedia.",
       skills: [
         { name: "Figma", icon: <img src="/figma.png" alt="figma" className="skill-pill-icon" /> },

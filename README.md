@@ -1,12 +1,12 @@
-# Mi Portafolio Personal
+# Portafolio Personal
 
 Portafolio web personal desarrollado en **React**, diseñado para presentar información profesional: perfil, experiencia laboral, habilidades técnicas y proyectos realizados. Cuenta con una interfaz moderna de una sola página (single-page), animaciones de aparición al hacer scroll y diseño totalmente responsive.
 
-## 🚀 Demo
+## Explicacion
 
 El sitio está desplegado en Vercel y accesible como portafolio personal (ver botón "Portafolio Personal" dentro del propio sitio).
 
-## 🧩 Tecnologías utilizadas
+##  Tecnologías utilizadas
 
 - **React** (Create React App / componentes funcionales con Hooks)
 - **CSS3** puro (sin frameworks de estilos), con variables (`:root`), animaciones (`@keyframes`/`transition`), gradientes y `backdrop-filter`
@@ -15,7 +15,7 @@ El sitio está desplegado en Vercel y accesible como portafolio personal (ver bo
 - **IntersectionObserver API** (vía hook propio `useInView`) para animaciones al hacer scroll
 - Despliegue en **Vercel**
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 src/
@@ -34,7 +34,7 @@ src/
     └── Footer.js / .css          # Sección de contacto y navegación inferior
 ```
 
-## 🖥️ Secciones del sitio
+##  Secciones del sitio
 
 | Sección | Ancla | Descripción |
 |---|---|---|
@@ -45,7 +45,7 @@ src/
 | Proyectos | `#proyectos` | Galería de proyectos con enlace de vista previa (`Ver proyecto →`) |
 | Contáctame | `#contacto` | Tarjetas de contacto (LinkedIn, GitHub, Correo) y navegación de cierre |
 
-## ✨ Características
+##  Características
 
 - **Navegación fija (Navbar)** que cambia de estilo (fondo con blur y sombra) al hacer scroll, usando el hook `useState` + `useEffect` y el evento `scroll` del `window`.
 - **Botones de scroll animados** al final de cada sección, que llevan suavemente (`scrollIntoView` / `scrollTo` con `behavior: 'smooth'`) a la siguiente.
@@ -59,7 +59,7 @@ src/
 - Descarga directa del CV en PDF desde la sección de inicio.
 - Año de copyright dinámico en el Footer (`{new Date().getFullYear()}`), sin necesidad de actualizarlo a mano.
 
-## 🛠️ Instalación y uso
+##  Instalación y uso
 
 ```bash
 # Clonar el repositorio
@@ -78,7 +78,7 @@ npm run build
 
 El proyecto se abrirá por defecto en `http://localhost:3000`.
 
-## 🖼️ Recursos estáticos
+##  Recursos estáticos
 
 El proyecto espera los siguientes archivos en la carpeta `public/`, referenciados por los componentes:
 
@@ -89,7 +89,7 @@ El proyecto espera los siguientes archivos en la carpeta `public/`, referenciado
 - `react.png`, `angular.png`, `html.png`, `java.png`, `python.png`, `c.png`, `server.png`, `mysql.png`, `excel.png`, `word.png`, `powerpoint.png`, `script.png`, `liderazgo.png`, `equipo.png`, `proactividad.png` — íconos individuales de skills
 - `Shimbaru.png`, `HelpTask.png`, `Arsenal.png`, `Filmi.png` — capturas de los proyectos mostrados
 
-## 📬 Contacto
+##  Contacto
 
 - **LinkedIn:** [Gabriel García](https://www.linkedin.com/in/jarold-gabriel-garcia-cartagena-54b80b20b/)
 - **GitHub:** [Mrxz2203](https://github.com/Mrxz2203)
