@@ -241,4 +241,8 @@
   .carousel-slide {
     transition: none;
   }
+  .carousel-track.no-anim,
+.carousel-track.no-anim * {
+  transition: none !important;
+}
 }

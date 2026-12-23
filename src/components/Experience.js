@@ -60,25 +60,30 @@ function Experience() {
   const experiences = [
     {
       company: "GM Ingenieros y Consultores S.A.C.",
-      role: "Practicante de Ingeniería de Sistemas",
+      role: "Practicante Pre Profesional de Ingeniería de Sistemas",
       logo: <img src="/Logo.png" alt="GM Ingenieros y Consultores" style={{ width: '2rem', height: '2rem', objectFit: 'contain' }} />,
       badge: "Híbrida",
-      duration: "3 meses y 15 días  •  Mar 2025 – Jun 2025",
+      duration: "3 meses  •  Mar 2025 – Jun 2025",
       image: "/Constancia.png",
-      description:
-        "Curse como practicante de ingenieria de sistemas de informacion durante 3 meses y 15 dias, en el tiempo que apoye en el proyecto mibanco usando framework Angular Studio, en base de datos a SQL, y en backend el uso de Java.Aprendi AppScript con la sintaxis de Java para proyectos usando Excel.Gracias a ello, se desarollo mi dominio en la sección Frontend y posteriores proyectos de la empresa que apoye con documentación técnica aplicando labores de TI.",
-      tags: ["Angular", "Java", "SQL", "AppScript", "Excel", "Frontend"],
+    description:
+  "Durante mis labores aporté como desarrollador web en estilos, mejoras de usabilidad y funciones de los proyectos Cajabanco y la web principal de la empresa. Utilicé JavaScript para el backend, Angular para el frontend y SQL para la base de datos, con consultas simples para ordenar registros y revisar el historial de ejecuciones.\n" +
+  "Asimismo, apoyé en el soporte de instalación y capacitación en el uso de programas mediante AnyDesk en las máquinas de los compañeros del área.\n" +
+  "Además, apliqué scripts de Apps Script que ayudaban en la lectura de documentos, registros y pagos de la empresa en hojas de cálculo, como proceso automatizado de revisión de actividades.",
+tags: ["Angular", "JavaScript", "SQL", "Apps Script", "Google Sheets", "AnyDesk"],
     },
     {
       company: "Devdatep Consulting E.I.R.L",
-      role: "Desarrollador Frontend React Junior y Co-Líder Frontend",
+      role: "Practicante Pre Profesional Frontend Junior",
       logo: <img src="/Devlogo.png" alt="Devdatep Consulting" style={{ width: '2rem', height: '2rem', objectFit: 'contain' }} />,
       badge: "Virtual",
-      duration: "3 meses y 7 días  •  Mar 2026 – Jun 2026",
+      duration: "3 meses   •  Mar 2026 – Jun 2026",
       image: "/DevCertificado.jpg",
       description:
-        "Desempeñé el rol de Desarrollador Frontend React Junior y Co-Líder Frontend en Devdatep Consulting, acumulando 350 horas desde marzo hasta junio de 2026. Creé e implementé maquetaciones, corregí rutas y dashboards, y elaboré documentación técnica de componentes y autenticación para módulos de clima-cultura, reclutamiento y asistencia. Implementé consumo de APIs en páginas de filtros, entrevistas y contacto de postulantes usando Zod, useState, useEffect y BrunoApi con datos de HeidiSQL. Además, coordiné y lideré al equipo frontend, supervisando proyectos como GastroClick y RuraqDev.",
-      tags: ["React", "Zod", "useState", "useEffect", "HeidiSQL", "BrunoApi", "Liderazgo"],
+  "Desempeñé labores como practicante desarrollador frontend utilizando React para trabajar los estilos, la usabilidad, los dashboards y las secciones de registros, asistencia y perfil de cada practicante en el sistema web de la empresa.\n" +
+  "Implementé el consumo de APIs en React usando los hooks useState y useEffect, junto con Zod para validar los datos, en las secciones de filtros, historial de entrevistas, contactos de postulantes y áreas del sistema web.\n" +
+  "Asimismo, en funciones de analista QA, verifiqué el correcto funcionamiento de las rutas y secciones creadas para cada área, comprobando que la plataforma fuera fácil de usar para los practicantes. También documenté cada cambio realizado, detallando las mejoras aplicadas.\n" +
+  "Además, como co-líder del área de frontend, supervisé semanalmente el historial de despliegues a producción y comuniqué los avances y cambios de los proyectos a otras áreas, priorizando el crecimiento de la empresa.",
+     tags: ["React", "Excel", "JavaScript", "QA", "HeidiSQL", "BrunoApi", "Liderazgo"],
     },
   ];
 

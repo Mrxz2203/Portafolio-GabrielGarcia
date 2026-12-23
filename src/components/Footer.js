@@ -82,11 +82,6 @@ function Footer() {
           <p className="footer-contact-subtitle">Hablemos</p>
         </div>
 
-        <p className="footer-contact-description">
-  Me interesa aportar mi perfil técnico y mi compromiso a equipos que buscan crecer.
-  Si tienes una oportunidad o un proyecto en mente, conversemos.
-</p>  
-
         {/* Tarjetas de contacto */}
         <div className="footer-cards-wrapper">
           <p className="footer-cards-caption">¿Postulaciones u oportunidades laborales? Escríbeme por aquí:</p>
@@ -109,7 +104,7 @@ function Footer() {
         {/* Navegación inferior */}
         <nav className="footer-nav">
           <a href="#inicio">Inicio</a>
-          <a href="#acerca">Acerca de mí</a>
+          <a href="#acerca">Acerca de mi</a>
           <a href="#habilidades">Habilidades</a>
           <a href="#experiencia">Experiencia</a>
           <a href="#proyectos">Proyectos</a>

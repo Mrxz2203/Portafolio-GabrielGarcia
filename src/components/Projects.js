@@ -95,30 +95,60 @@ function ProjectCard({ project, tabIndex }) {
 
 function Projects() {
   const visibleCount = useVisibleCount();
-  const maxIndex = projects.length - visibleCount;
+  const total = projects.length;
 
   const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const [ref, inView] = useInView();
 
   const startX = useRef(null);
   const dragged = useRef(false);
 
-  // Si cambia el tamaño de pantalla, el índice nunca se pasa del límite
-  const current = Math.min(index, maxIndex);
+  // Copias de los primeros proyectos al final, para que el bucle no tenga saltos
+  const slides = [...projects, ...projects.slice(0, visibleCount)];
 
-  const next = () => setIndex(current >= maxIndex ? 0 : current + 1);
-  const prev = () => setIndex(current <= 0 ? maxIndex : current - 1);
+  const next = () => {
+    setAnimate(true);
+    setIndex((i) => (i >= total ? i : i + 1));
+  };
+
+  const prev = () => {
+    if (index > 0) {
+      setAnimate(true);
+      setIndex(index - 1);
+      return;
+    }
+    // Salta sin animación a la copia del inicio y desde ahí retrocede
+    setAnimate(false);
+    setIndex(total);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setAnimate(true);
+        setIndex(total - 1);
+      })
+    );
+  };
+
+  // Al llegar a las copias, vuelve al inicio real sin que se note
+  useEffect(() => {
+    if (index !== total || !animate) return;
+    const id = setTimeout(() => {
+      setAnimate(false);
+      setIndex(0);
+    }, 650); // un poco más que los 0.6s de la transición
+    return () => clearTimeout(id);
+  }, [index, total, animate]);
 
   // Avance automático
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (paused || reduce) return;
+    if (paused || index >= total) return;
     const id = setTimeout(() => {
-      setIndex(current >= maxIndex ? 0 : current + 1);
-    }, 4000);
+      setAnimate(true);
+      setIndex(index + 1);
+    }, 3000);
     return () => clearTimeout(id);
-  }, [current, maxIndex, paused]);
+  }, [index, total, paused]);
 
   // Arrastre (touch y mouse)
   const handlePointerDown = (e) => {
@@ -154,8 +184,8 @@ function Projects() {
         <div
           ref={ref}
           className={`carousel-wrapper reveal-on-scroll ${inView ? 'in-view' : ''}`}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
         >
           <button className="carousel-arrow" onClick={prev} aria-label="Proyecto anterior">
             ‹
@@ -169,15 +199,14 @@ function Projects() {
             onClickCapture={handleClickCapture}
           >
             <div
-              className="carousel-track"
-              style={{ transform: `translateX(-${current * (100 / visibleCount)}%)` }}
-              aria-live="polite"
+              className={`carousel-track ${animate ? '' : 'no-anim'}`}
+              style={{ transform: `translateX(-${index * (100 / visibleCount)}%)` }}
             >
-              {projects.map((project, i) => {
-                const visible = i >= current && i < current + visibleCount;
+              {slides.map((project, i) => {
+                const visible = i >= index && i < index + visibleCount;
                 return (
                   <div
-                    key={project.id}
+                    key={`${project.id}-${i}`}
                     className={`carousel-slide ${visible ? 'is-visible' : ''}`}
                     style={{ flex: `0 0 ${100 / visibleCount}%` }}
                     aria-hidden={!visible}
@@ -195,12 +224,15 @@ function Projects() {
         </div>
 
         <div className="carousel-dots">
-          {Array.from({ length: maxIndex + 1 }, (_, i) => (
+          {projects.map((project, i) => (
             <button
-              key={i}
-              className={`carousel-dot ${i === current ? 'active' : ''}`}
-              onClick={() => setIndex(i)}
-              aria-label={`Ir al grupo ${i + 1}`}
+              key={project.id}
+              className={`carousel-dot ${i === index % total ? 'active' : ''}`}
+              onClick={() => {
+                setAnimate(true);
+                setIndex(i);
+              }}
+              aria-label={`Ir al proyecto ${project.title}`}
             />
           ))}
         </div>

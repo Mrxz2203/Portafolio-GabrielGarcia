@@ -36,7 +36,7 @@ function Skills() {
     {
       name: "Frontend",
       icon: <img src="/frontend.png" alt="frontend" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
-      description: "Interfaces modernas, responsivas y componentizadas.",
+      description: "Aspecto visual del programa que interactúa con el usuario.",
       skills: [
         { name: "React", icon: <img src="/react.png" alt="react" className="skill-pill-icon" /> },
         { name: "Angular", icon: <img src="/angular.png" alt="angular" className="skill-pill-icon" /> },
@@ -51,17 +51,18 @@ function Skills() {
     {
       name: "Backend",
       icon: <img src="/backend.png" alt="backend" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
-      description: "Lógica de negocio, APIs y procesamiento de datos.",
+      description: "Lógica de las funcionalidades del sistema.",
       skills: [
         { name: "Java", icon: <img src="/java.png" alt="java" className="skill-pill-icon" /> },
         { name: "Python", icon: <img src="/python.png" alt="python" className="skill-pill-icon" /> },
         { name: "C#", icon: <img src="/c.png" alt="c-sharp" className="skill-pill-icon" /> },
-        { name: "FastApi", icon: <img src="/fastapi.png" alt="fastapi" className="skill-pill-icon" /> },
+        { name: "FastAPI", icon: <img src="/fastapi.png" alt="fastapi" className="skill-pill-icon" /> },
+      { name: "SpringBoot", icon: <img src="/boot.webp" alt="spring-boot" className="skill-pill-icon" /> },
       ],
     },
     {
       name: "Base de Datos",
-      icon: <img src="/pgadmin.png" alt="pgadmin" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/Datos.png" alt="pgadmin" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Diseño, consultas y administración de datos relacionales.",
       skills: [
         { name: "SQL Server", icon: <img src="/server.png" alt="sql-server" className="skill-pill-icon" /> },
@@ -71,7 +72,7 @@ function Skills() {
     },
     {
       name: "DevOps y Cloud",
-      icon: <img src="/tools.png" alt="devops" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/devops.webp" alt="devops" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Contenedores, despliegue continuo y servicios en la nube.",
       skills: [
         { name: "Docker", icon: <img src="/docker.png" alt="docker" className="skill-pill-icon" /> },
@@ -81,12 +82,13 @@ function Skills() {
       ],
     },
     {
-  name: "Automatización y Datos",
+  name: "Automatización",
   icon: <img src="/tools.png" alt="automatización" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
   description: "Automatización de procesos.",
   skills: [
     { name: "n8n", icon: <img src="/n8n.webp" alt="n8n" className="skill-pill-icon" /> },
- { name: "Power Automate", icon: <img src="/Power.webp" alt="n8n" className="skill-pill-icon" /> },
+ { name: "Power Automate", icon: <img src="/Power.webp" alt="power-automate" className="skill-pill-icon" /> },
+ { name: "App Script", icon: <img src="/script.png" alt="appscript" className="skill-pill-icon" /> },
   ],
 },
     {
@@ -96,8 +98,6 @@ function Skills() {
       skills: [
         { name: "Selenium", icon: <img src="/selenium.png" alt="selenium" className="skill-pill-icon" /> },
         { name: "AnyDesk", icon: <img src="/anydesk.webp" alt="anydesk" className="skill-pill-icon" /> },
-      { name: "Jira", icon: <img src="/Jira.webp" alt="Jira" className="skill-pill-icon" /> },
-      { name: "Gitlab", icon: <img src="/gitlab.webp" alt="Gitlab" className="skill-pill-icon" /> },
       ],
     },
     {
@@ -107,18 +107,27 @@ function Skills() {
       skills: [
         { name: "Scrum", icon: <img src="/scrum.png" alt="scrum" className="skill-pill-icon" /> },
         { name: "Kanban", icon: <img src="/kanban.png" alt="kanban" className="skill-pill-icon" /> },
+          { name: "Jira", icon: <img src="/Jira.webp" alt="Jira" className="skill-pill-icon" /> },
+      ],
+    },
+   {
+      name: "Control de versiones",
+      icon: <img src="/Control.png" alt="office" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      description: "Control de versiones de cambios realizados en proyectos.",
+      skills: [
+        { name: "GitHub", icon: <img src="/github.png" alt="github" className="skill-pill-icon" /> },
+        { name: "Git", icon: <img src="/git.png" alt="git" className="skill-pill-icon" /> },
+         { name: "GitLab", icon: <img src="/gitlab.webp" alt="Gitlab" className="skill-pill-icon" /> },
       ],
     },
     {
       name: "Herramientas de Microsoft Office",
       icon: <img src="/office.png" alt="office" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
-      description: "Documentación, reportes y automatización de tareas.",
+      description: "Documentación y reportes.",
       skills: [
         { name: "Excel", icon: <img src="/excel.png" alt="excel" className="skill-pill-icon" /> },
         { name: "Word", icon: <img src="/word.png" alt="word" className="skill-pill-icon" /> },
         { name: "PowerPoint", icon: <img src="/powerpoint.png" alt="powerpoint" className="skill-pill-icon" /> },
-        { name: "AppScript", icon: <img src="/script.png" alt="appscript" className="skill-pill-icon" /> },
-      
       ],
     },
     {
@@ -132,11 +141,10 @@ function Skills() {
       ],
     },
     {
-      name: "Herramientas y Plataformas Tecnológicas",
+      name: "Plataformas de Diseño y Multimedia",
       icon: <img src="/tools.png" alt="tools" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
-      description: "Control de versiones, diseño y edición multimedia.",
+      description: "Programas de  diseño y edición multimedia.",
       skills: [
-        { name: "Git", icon: <img src="/git.png" alt="git" className="skill-pill-icon" /> },
         { name: "Figma", icon: <img src="/figma.png" alt="figma" className="skill-pill-icon" /> },
         { name: "Photoshop", icon: <img src="/photoshop.png" alt="photoshop" className="skill-pill-icon" /> },
         { name: "WordPress", icon: <img src="/wordpress.png" alt="wordpress" className="skill-pill-icon" /> },

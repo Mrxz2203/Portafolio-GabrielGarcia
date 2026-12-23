@@ -23,17 +23,18 @@ function About() {
 
           <div className="about-text">
             <p>
-              Bachiller en Ingeniería de Sistemas e Información por la Universidad
-              Peruana de Ciencias Aplicadas, con un perfil que combina desarrollo
-              fullstack, calidad de software y análisis de datos.
+              Bachiller en Ingeniería de Sistemas e Información de la Universidad
+              Peruana de Ciencias Aplicadas.
+              Apasionado por las áreas que combinan el análisis de la calidad del
+              software y la automatización de datos.
             </p>
             <p>
-              Desarrollo aplicaciones web y móviles, y automatizo procesos y flujos
-              de datos (ETL) con n8n, Python y SQL. Me interesa que lo que construyo
-              funcione bien y sea fácil de mantener.
+              Desarrollo aplicaciones webs, automatizo procesos y flujos
+              de datos en sistemas para una funcionalidad rápida y eficaz.
+              Siempre verifico que lo que construyo, funcione y sea fácil de usar.
             </p>
             <p>
-              Asimismo, cuento como experiencia de liderar proyectos de sistemas webs y 
+              Asimismo, cuento con experiencia de liderar proyectos de sistemas webs y 
               gestion de proyectos en equipos.
             </p>
           </div>

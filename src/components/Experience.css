@@ -157,12 +157,14 @@
 }
 
 /* Descripción */
+/* Descripción */
 .exp-description {
   font-size: 0.9rem;
   color: #b0bec5;
   line-height: 1.75;
   margin-bottom: 1.5rem;
   flex: 1;
+  white-space: pre-line; /* respeta los \n\n de la descripción */
 }
 
 /* Tags */

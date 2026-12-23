@@ -42,7 +42,7 @@ const [imageRef, imageInView] = useInView();
           <div className="profile-card">
             <img src="/perfil.jpg" alt="Jarold Gabriel García Cartagena" className="profile-img" />
             <div className="tech-badges">
-              <span className="badge">Desarrollador Web</span>
+              <span className="badge">Analista de Datos</span>
             </div>
           </div>
         </div>
