@@ -102,7 +102,7 @@ function Skills() {
     },
     {
       name: "Metodologías Ágiles",
-      icon: <img src="/developer.png" alt="agile" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
+      icon: <img src="/Meto.png" alt="agile" style={{ width: '1.7rem', height: '1.7rem', objectFit: 'contain' }} />,
       description: "Gestión de proyectos y flujos de trabajo eficientes.",
       skills: [
         { name: "Scrum", icon: <img src="/scrum.png" alt="scrum" className="skill-pill-icon" /> },
