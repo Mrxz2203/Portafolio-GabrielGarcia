@@ -1,7 +1,6 @@
 # Portafolio Personal
 
-Portafolio web personal desarrollado en **React**, diseñado para presentar información profesional: perfil, experiencia laboral, habilidades técnicas y proyectos realizados. Cuenta con una interfaz moderna de una sola página (single-page), animaciones de aparición al hacer scroll y diseño totalmente responsive.
-
+Portafolio web personal desarrollado en **React**, diseñado para presentar información profesional.
 ## Explicacion
 
 El sitio está desplegado en Vercel y accesible como portafolio personal (ver botón "Portafolio Personal" dentro del propio sitio).
@@ -96,5 +95,3 @@ El proyecto espera los siguientes archivos en la carpeta `public/`, referenciado
 - **Correo:** jarold.pamer@gmail.com
 
 ---
-
-© 2026 Jarold Gabriel García Cartagena
