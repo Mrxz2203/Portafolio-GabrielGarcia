@@ -30,7 +30,7 @@ const [imageRef, imageInView] = useInView();
           <div className="buttons">
            <a href="https://portafolio-personal-steel-seven.vercel.app/" className="btn-primary" target="_blank" 
            rel="noopener noreferrer">Portafolio Personal</a>
-            <a href="/CV_GabrielGarcia.pdf" download className="btn-secondary">
+            <a href="/cv_gabrielgarcia.pdf" download className="btn-secondary">
   Descargar CV 
   <img src="/cv.png" alt="" width="18" height="18" style={{marginLeft: '0.5rem', verticalAlign:'middle'}}/>
 </a>
@@ -42,7 +42,7 @@ const [imageRef, imageInView] = useInView();
           <div className="profile-card">
             <img src="/perfil.jpg" alt="Jarold Gabriel García Cartagena" className="profile-img" />
             <div className="tech-badges">
-              <span className="badge">Analista de Datos</span>
+              <span className="badge">Analista de Datos & QA</span>
             </div>
           </div>
         </div>
